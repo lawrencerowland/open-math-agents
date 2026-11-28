@@ -1,0 +1,64 @@
+name: Pinned disconnected graph proof
+on:
+  push:
+    branches: [verify-reconstruction-disconnected-20261128]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/
+            /statements/
+            /proofs/ReconstructionConjecture.reconstruction_conjecture.R1.H2.R1.H1.lean
+      - name: Prepare pinned checkout
+        id: pin
+        run: |
+          sudo mkdir -p /mnt/oma
+          sudo chown "$(id -u):$(id -g)" /mnt/oma
+          pin=$(python3 -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$pin" >> "$GITHUB_OUTPUT"
+          git init -q "$OMA_FC"
+          git -C "$OMA_FC" fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures "$pin"
+          git -C "$OMA_FC" checkout -q FETCH_HEAD
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: restore
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: graph-kernel-v1-${{ steps.pin.outputs.commit }}
+      - name: Set up Lean and Mathlib
+        if: steps.restore.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          cd "$OMA_FC"
+          lake exe cache get
+      - name: Save dependencies for another check
+        if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            /mnt/oma/elan
+            /mnt/oma/fc/.lake
+          key: graph-kernel-v1-${{ steps.pin.outputs.commit }}
+      - name: Compile exact submission and inspect axioms
+        run: |
+          check_status=0
+          tools/check.sh proofs/ReconstructionConjecture.reconstruction_conjecture.R1.H2.R1.H1.lean verdict.json || check_status=$?
+          cat verdict.json
+          exit "$check_status"
