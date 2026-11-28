@@ -89,8 +89,8 @@ lemma sum_emb_compl_singleton [Fintype U] [Fintype V] [DecidableEq V] (F : Simpl
     rw [emb, Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.card_filter]
     refine Finset.sum_congr rfl fun f _ => ?_
     by_cases hf : ∀ u, f u ≠ v
-    · rw [ite_eq_left hf, ite_eq_left fun u => by simpa using hf u]
-    · rw [ite_eq_right hf, ite_eq_right fun h => hf fun u => by simpa using h u]
+    · rw [if_pos hf, if_pos fun u => by simpa using hf u]
+    · rw [if_neg hf, if_neg fun h => hf fun u => by simpa using h u]
   have h2 : ∀ f : F ↪g G, (∑ v, if ∀ u, f u ≠ v then 1 else 0) =
       Fintype.card V - Fintype.card U := by
     intro f
