@@ -22,11 +22,11 @@ theorem OMA.solution : type_of% @OMA.S_mo_251914.main := by
     exact ⟨pushout f g, pushout.inl f g, pushout.inr f g, pushout.condition, hk⟩
   · rintro ⟨T, i, j, h, he⟩
     let m := pullback.map (pushout.inl f g) (pushout.inr f g) i j
-      (𝟙 X) (𝟙 Y) (pushout.desc i j h) (by simp) (by simp)
+      (𝟙 X) (𝟙 Y) (pushout.desc i j h) (by simp [pushout.inl_desc]) (by simp [pushout.inr_desc])
     have m_fst : m ≫ pullback.fst i j = pullback.fst (pushout.inl f g) (pushout.inr f g) := by
-      simp [m, pullback.map]
+      simp [m, pullback.map, pullback.lift_fst]
     have m_snd : m ≫ pullback.snd i j = pullback.snd (pushout.inl f g) (pushout.inr f g) := by
-      simp [m, pullback.map]
+      simp [m, pullback.map, pullback.lift_snd]
     have m_mono : Mono m := by
       constructor
       intro W a b hab
