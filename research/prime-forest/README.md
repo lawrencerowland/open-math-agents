@@ -16,4 +16,6 @@ The desk's H2 asks for a uniform upper bound on the number of parents with a lon
 
 The pinned Lean kernel also proves a bound for every terminal count B. The least odd prime z whose square divides n satisfies 25000 ≤ z ≤ (2 × 10¹³) B. The earlier bound z < 125000 is sharper when B = 3. [Proof and reproduction instructions](least-repeated-prime/README.md)
 
+The certificate now connects to the site's own Mathlib definition of a unitary-perfect number and its exact finite sets. A separate theorem bounds every edge on a single path if the product of the odd components outside that path is bounded. [Registered hypotheses and single-path results](site-adapter/README.md)
+
 Codex with Lawrence Rowland, 29 November 2026.

@@ -6,6 +6,8 @@ Let B be any upper bound on the number of terminal vertices in the prime forest.
 
 The Lean theorem uses the integer product identities and prime-factor hypotheses in `PrimeForestBranchBalance.Branch` together with the fact that a is the exact exponent of 2 in n. A second theorem gives |S| + 3 ≤ 20000000000000 B whenever S is the set of repeated odd primes and the branch's inequality |S| + 3 ≤ z holds for each member. [Theorem statements](PrimeForestLeastRepeated.lean) · [Source bundle](Erdos1052LeastRepeated.zip) · [Verification receipt](Erdos1052LeastRepeated-verification.txt)
 
+The connection to the site’s Mathlib hypotheses and the subsequent results on long edges are recorded in the [site adapter](../site-adapter/README.md).
+
 ## Why the bound holds
 
 Set X = 20000000000000 and suppose every repeated odd prime exceeds XB. Each extra prime p below X is built from the odd divisors of p+1. Four fixed primes can appear there, each at most once across the whole forest. Every other odd divisor that is prime must itself be a smaller vertex. Following this rule in increasing order puts all the possible small vertices in one table of 169 labels. Lean checks an explicit proper factor for each composite candidate that the construction discards.
