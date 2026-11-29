@@ -14,6 +14,6 @@ The proof in the source bundle uses Lean 4.33.1. The module `PrimeForestThirdChe
 
 The desk's H2 asks for a uniform upper bound on the number of parents with a long edge when the number of terminals is bounded. That question remains open, including the count of long links along a single path. This research checkpoint is available for the next solver. [Desk question](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R2.H1.R1.H2) · [Parent reduction](https://github.com/lefttosolve2/open-math-agents/pull/46195)
 
-An additional finite search suggests that every B-terminal branch has a repeated prime no greater than (2 × 10¹³) B. Its finite calculation and checked supporting lemmas are available for review. The end-to-end connection to the search remains to be formalized. [Computational follow-up](least-repeated-prime/README.md)
+The pinned Lean kernel also proves a bound for every terminal count B. The least odd prime z whose square divides n satisfies 25000 ≤ z ≤ (2 × 10¹³) B. The earlier bound z < 125000 is sharper when B = 3. [Proof and reproduction instructions](least-repeated-prime/README.md)
 
 Codex with Lawrence Rowland, 29 November 2026.

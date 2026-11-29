@@ -1,8 +1,26 @@
-# A bounded repeated prime in the 19423 branch
+# The least repeated odd prime in the 19423 branch
 
-Let `Q` be the additional simple odd primes in the branch, all at least 126943. Give `q` a child `r` whenever `r` in `Q` divides `q+1`. Assume there are at most `B` terminals. The following argument and exact Python calculation give a bound on at least one repeated prime. The local factor classification, geometric tail and repeated-prime dilution have been checked in Lean. The connection from every admissible forest to the entire executable search still needs an end-to-end Lean proof.
+Let B be any upper bound on the number of terminal vertices in the prime forest. If z is the least odd prime whose square divides n, then
 
-**Computer-assisted claim.** Some odd prime `z` with `z² ∣ n` satisfies `z ≤ (2 × 10¹³) B`.
+**25000 ≤ z ≤ 20000000000000 B.**
+
+The Lean theorem uses the integer product identities and prime-factor hypotheses in `PrimeForestBranchBalance.Branch` together with the fact that a is the exact exponent of 2 in n. A second theorem gives |S| + 3 ≤ 20000000000000 B whenever S is the set of repeated odd primes and the branch's inequality |S| + 3 ≤ z holds for each member. [Theorem statements](PrimeForestLeastRepeated.lean) · [Source bundle](Erdos1052LeastRepeated.zip) · [Verification receipt](Erdos1052LeastRepeated-verification.txt)
+
+## Why the bound holds
+
+Set X = 20000000000000 and suppose every repeated odd prime exceeds XB. Each extra prime p below X is built from the odd divisors of p+1. Four fixed primes can appear there, each at most once across the whole forest. Every other odd divisor that is prime must itself be a smaller vertex. Following this rule in increasing order puts all the possible small vertices in one table of 169 labels. Lean checks an explicit proper factor for each composite candidate that the construction discards.
+
+If a listed label divides an actual successor p+1, it too must occur in the forest. To see why, take a prime divisor of the label. Such a divisor must be one of the four fixed primes or a smaller listed vertex. The table excludes the former possibility and contains no two different entries one of which divides the other. This lets the finite check enforce both the required children and the rule that two parents cannot spend the same simple prime.
+
+The larger vertices have limited influence on the product of the factors (p+1)/p. Split the forest into disjoint paths, one per terminal. At most 169 paths start below X. The combined contribution of vertices at or above X on each such path is at most (X+1)/(X−1). Of the paths starting at or above X, at most B have a terminal successor divisible by a repeated prime, at most four more spend an available fixed prime, and the others start at distinct numbers of the form 2ⁱ−1 with odd i. The last contributions decrease geometrically. Together with the repeated prime powers, these estimates leave an allowance of at most 1 + 400/X for everything omitted from the small-vertex product.
+
+The unitary-perfect identity now puts the product over selected table entries in a narrow rational interval. The checker traverses the entries in increasing order, discarding a branch when its product already exceeds the upper bound or even selecting every remaining entry cannot reach the lower bound. An independent replay counted 534 search states and no admissible subset. Lean proves both that every actual forest obeys the selection rules and that the finite check excludes every such subset. [Independent subset replay](check_subset.py)
+
+The desk's H2 still asks for a bound on the number of parents with a long edge. One path can contain several such parents. Bounding the least repeated prime and the size of S leaves that step open. [Desk question](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R2.H1.R1.H2)
+
+## Earlier independent calculation
+
+The original path-based calculation is preserved for comparison. It uses a separate enumeration from the Lean proof. [Python calculation](check_closure.py)
 
 Put `X=(2 × 10¹³)` and suppose every such `z` exceeds `XB`. The checked terminal results give `B≥3`. For every `q∈Q` the odd factors of `q+1` must divide `n`, by the unitary factorization of `2n`. Among the ten fixed simple odd primes, only 223, 3967, 8191 and 19423 can still divide these successors. Each can occur at most once across all these successors. The other six already occur in fixed factors. All primes in `Q` and all four available labels equal 1 modulo 3.
 
@@ -21,7 +39,3 @@ Complete paths with terminal at least `X` contribute at most the product of `1+2
 Write `u=1/X+8/(X−1)+8/[3(X−1)]`. The product from these complete omitted paths is at most `1/(1−u)`. The spending bound for repeated primes gives their product at most `1+1/(25000X)`. Indeed, each increment `1/z^e` is at most `(5/z)/(5X)`, and dilution controls the excess of the product by the same factor. The two bounds multiply to less than `1+20/X`. This complete-path allowance is separate from the `c(X)` continuation already allowed on each enumerated small-terminal path.
 
 Let `H=2/∏(1+1/p)` over the ten fixed odd primes. The unitary balance now requires the combined product on the selected small-terminal paths to lie between `H/[(1+2⁻⁴⁸)(1+20/X)]` and `H`. The standalone verifier found 24 eligible labels, 1512 terminal sets and 74 sets passing the coarse test. The largest upward construction had 56 labels. All 89206 exact interval checks together excluded every compatible set. Run `python3 check_closure.py` to reproduce this computation using Python's standard library.
-
-The bound controls one repeated prime. Its exponent, the 2-adic exponent, the remaining repeated primes, and the total number of unary long steps still require control for the registered H2 theorem.
-
-The principal [checked results and source bundle](../README.md) include the imports for the Lean files in this directory. The theorem `PrimeForestLocalExpansion.expansion_below` supplies the exact list form used by the closure. The remaining proof obligation is to carry that form through the exhaustive search and the partition of all omitted terminal paths.

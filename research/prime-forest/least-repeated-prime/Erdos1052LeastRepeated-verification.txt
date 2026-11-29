@@ -1,0 +1,26 @@
+Pinned Lean verification receipt
+Audit completed 2026-11-29 12:20:14 UTC.
+Archive Erdos1052LeastRepeatedChecked.zip
+Archive SHA-256 a8d474fdc328820c229b1f250c9f70844d9c1898f5075162b83322dc193c3274
+Archive size 131284 bytes
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Successfully compiled all 107 reachable Lean sources from a freshly extracted ZIP.
+The verifier supplied an empty temporary build directory as LEAN_PATH.
+leanchecker replayed all 107 reconstructed modules.
+Rebuild and replay took 122.80 seconds elapsed and 120.91 seconds of child CPU time.
+All archived Lean sources matched their working copies at receipt creation.
+
+Audited declarations and logical dependencies
+  Erdos1052LeastRepeated.least_repeated_prime   [propext, Classical.choice, Quot.sound]
+  Erdos1052LeastRepeated.repeated_prime_of_terminal_count   [propext, Classical.choice, Quot.sound]
+  Erdos1052LeastRepeated.repeated_prime_count   [propext, Classical.choice, Quot.sound]
+  PrimeForestClosureCertified.small_nodes   [propext, Classical.choice, Quot.sound]
+  PrimeForestClosureCertified.forced_child   [propext, Classical.choice, Quot.sound]
+  PrimeForestOmittedTerminals.omitted_budget   [propext, Classical.choice, Quot.sound]
+  PrimeForestSmallBand.small_band   [propext, Classical.choice, Quot.sound]
+  PrimeForestExactDFS.no_subset   [propext, Classical.choice, Quot.sound]
+  PrimeForestExactDFS.dfs_verdict   [propext, Quot.sound]
+
+Run from the extracted archive directory
+  python3 -IB verify.py --bin-dir /absolute/path/to/lean-4.33.1/bin
