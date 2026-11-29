@@ -1,0 +1,37 @@
+Erdős 1052 repeated-prime reuse portfolio — verification receipt
+Completed 2026-11-29 13:29:36 UTC.
+Archive Erdos1052RepeatedPrimeReuse-supplement.zip
+SHA-256 f019b0b426c4ccd90c913b3e50c3d4074d35ccc98ea0ee9805efee3e5a3819d1
+Archive size 311720 bytes.
+
+Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Accepted reductions 526a325d2815698b47dab58f3065eca00fe93e6d
+Previous source capsule SHA-256 8016d9a21b10bca64733da25a3f50a09c7cb66fe2beef0dd5dbf77f2e975394c
+
+Compiled all 138 reachable local Lean modules in an initially empty build tree.
+This includes 19 new modules and 119 from the hash-checked previous capsule.
+Compilation proceeded in stages. Each module's verified fingerprint includes its source and all local imports.
+All 8 axiom audits passed and leanchecker replayed all 3 entry modules.
+The file bytes in the archive matched the frozen compile inputs. The replayed object hashes
+matched those from the isolated build. The archive includes a verifier for a fresh rebuild.
+
+Entry-module kernel replays
+  PrimeForestDeskManyRoots
+  PrimeForestDeskLargeRoots
+  PrimeForestConcreteChain
+
+Exact theorem axiom reports
+  PrimeForestSite.desk_many_large_roots  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_two_large_roots  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_one_large_root  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.binary_supplier_root_or_repeated  [propext,
+ Classical.choice,
+ Quot.sound]
+  PrimeForestExponentSuppliers.binary_root_not_repeated_successor  [propext,
+ Classical.choice,
+ Quot.sound]
+  PrimeForestLocalReuse.Concrete.primes  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.Concrete.all_successors  [propext]
+  PrimeForestLocalReuse.Concrete.binary_source  [propext, Classical.choice, Quot.sound]
