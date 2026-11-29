@@ -1,6 +1,7 @@
 Pinned Lean verification receipt
 Audit completed 2026-11-29 12:20:14 UTC.
-Archive Erdos1052LeastRepeatedChecked.zip
+Verified archive Erdos1052LeastRepeatedChecked.zip
+Published filename Erdos1052LeastRepeated.zip (identical bytes)
 Archive SHA-256 a8d474fdc328820c229b1f250c9f70844d9c1898f5075162b83322dc193c3274
 Archive size 131284 bytes
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
