@@ -1,0 +1,34 @@
+Erdős 1052 prime forest verification receipt
+2026-11-29 11:44 UTC
+
+Archive  Erdos1052PrimeForestSources.zip
+SHA-256  e2e0c1b6556e2a3928e432907262360baf70e5ac37e83d9db4327adb21cb29e8
+Size     1,122,540 bytes
+Compiler Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+All 689 packaged Lean modules compiled from source with clean imports.
+The pinned Lean kernel replayer passed all 689 modules.
+The 13 named theorem audits used only the standard allowed axioms.
+The archive CRC and the byte contents of every file matched the checked staging directory.
+The independent Python standard-library interval enumeration returned
+max leaf 237295 eligible leaves 834 coarse pairs 258 endpoint boxes tested 6928621 baseline survivors 33 excluded by anchor budget 33 unresolved boxes 0 exceptional pairs []
+
+The initial 685 modules were built serially in an empty temporary directory. The four
+modules added while that run was finishing were compiled into a separate empty
+directory against that clean import closure. Each new module was replayed.
+The packaged verify.py repeats all steps in one serial build.
+
+Axiom reports
+Erdos1052ThirdTerminal.three_bounded_terminals    propext, Classical.choice, Quot.sound
+Erdos1052SecondTerminal.two_bounded_terminals    propext, Classical.choice, Quot.sound
+PrimeForestExclusion.three_terminals    propext, Classical.choice, Quot.sound
+Erdos1052KernelBound.small_repeated_prime_of_three    propext, Classical.choice, Quot.sound
+PrimeForestKernelSupport.between_one_and_four    propext, Classical.choice, Quot.sound
+PrimeForestTruncation.tail_abundancy    propext, Classical.choice, Quot.sound
+PrimeForestTruncation.prefix_enclosure    propext, Classical.choice, Quot.sound
+Erdos1052PrimeSieve.finiteVerdict    propext, Quot.sound
+Erdos1052RootPureRun.span_lt_nine_cofactor    propext, Classical.choice, Quot.sound
+Erdos1052RootPureRun.at_most_one_long_fermat_cofactor    propext, Classical.choice, Quot.sound
+Erdos1052RootPureRun.LabelledPath.source_or_external    propext, Classical.choice, Quot.sound
+Erdos1052RootPureRun.LabelledPath.span_bound_by_outside_product    propext, Classical.choice, Quot.sound
+PrimeForestComponentExchange.no_forest_exchange    propext, Classical.choice, Quot.sound
