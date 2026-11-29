@@ -1,12 +1,37 @@
-Pinned Lean verification record
-29 November 2026, 12:55 UTC
-
-Erdos1052DeskAdapter.zip
+Erdős 1052 registered-H2 adapter verification
+Completed 2026-11-29 12:58:20 UTC.
+Source archive Erdos1052DeskAdapter.zip
 SHA-256 8016d9a21b10bca64733da25a3f50a09c7cb66fe2beef0dd5dbf77f2e975394c
+Size 288898 bytes
 
-Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-OMA reduction sources 526a325d2815698b47dab58f3065eca00fe93e6d
+Accepted public reductions 526a325d2815698b47dab58f3065eca00fe93e6d
 
-All nine canonical upstream reductions compiled from pinned sources. Lean elaborated and accepted PrimeForestSite.registered_iff against the actual imported H2, PrimeForestSite.desk_least, PrimeForestSite.desk_long_budget, PrimeForestSite.desk_path_length, PrimeForestSite.desk_path_edges, and PrimeForestSite.desk_charge_multiplicity. Their axiom reports contain only propext, Classical.choice, and Quot.sound. The 129-module archive includes instructions to recreate the check without the original machine's cache.
+Recompiled all 129 reachable Lean modules from a freshly extracted source ZIP into an empty build directory.
+All 129 archived source files matched their final working copies. All nine accepted reductions matched
+their recorded SHA-256 hashes, and all 282 pinned FormalConjectures dependency modules compiled.
+The consolidated axiom audit passed for all 13 declarations.
+Separate invocations of Lean's leanchecker replayed all four entry modules from this fresh build.
+  PrimeForestOutsideHorizon
+  PrimeForestDeskLongEdges
+  PrimeForestDeskCharges
+  PrimeForestRegisteredH2
+
+Exact logical dependencies
+  PrimeForestMixedPath.uniform_length_from_outside  [propext, Classical.choice, Quot.sound]
+  PrimeForestMixedPath.actual_log_bound  [propext, Classical.choice, Quot.sound]
+  PrimeForestMixedPath.bounded_scaled_path  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_long_budget  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_path_length  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_path_edges  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.total_long_budget  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_charge_multiplicity  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.registered_iff  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_least  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.from_components  [propext, Classical.choice, Quot.sound]
+  PrimeForestMathlibFactors.factor_lists  [propext, Classical.choice, Quot.sound]
+  Erdos1052LeastRepeated.least_repeated_prime  [propext, Classical.choice, Quot.sound]
+
+The archive includes the standalone setup and verification scripts and the source SHA-256 manifest.
