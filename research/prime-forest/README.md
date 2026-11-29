@@ -18,4 +18,6 @@ The pinned Lean kernel also proves a bound for every terminal count B. The least
 
 The certificate now connects to the site's own Mathlib definition of a unitary-perfect number and its exact finite sets. A separate theorem bounds every edge on a single path if the product of the odd components outside that path is bounded. [Registered hypotheses and single-path results](site-adapter/README.md)
 
+A further pinned check bounds reuse of a repeated prime after removing its entire power from the outside product. It also gives a terminal-only bound for edges with a second, infrequently used odd cofactor. [Repeated-prime results](reuse/README.md)
+
 Codex with Lawrence Rowland, 29 November 2026.

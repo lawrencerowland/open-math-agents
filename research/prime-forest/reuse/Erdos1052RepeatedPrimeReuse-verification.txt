@@ -1,0 +1,57 @@
+Erdős 1052 repeated-prime reuse portfolio — verification receipt
+Completed 2026-11-29 13:25:41 UTC.
+Archive Erdos1052RepeatedPrimeReuse.zip
+SHA-256 b52ded63cbb514d7d6b5333075a7cfd362cfb9d0955b38635d333c1d0fd366c5
+Archive size 315880 bytes.
+
+Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Accepted reductions 526a325d2815698b47dab58f3065eca00fe93e6d
+Previous source capsule SHA-256 8016d9a21b10bca64733da25a3f50a09c7cb66fe2beef0dd5dbf77f2e975394c
+
+Compiled all 143 reachable local Lean modules in an initially empty build tree.
+This includes 22 new modules and 121 from the hash-checked previous capsule.
+Compilation proceeded in stages. Each module's verified fingerprint includes its source and all local imports.
+All 27 axiom audits passed and leanchecker replayed all 6 entry modules.
+The file bytes in the archive matched the frozen compile inputs. The replayed object hashes
+matched those from the isolated build. The archive includes a verifier for a fresh rebuild.
+
+Entry-module kernel replays
+  PrimeForestDeskReuse
+  PrimeForestExceptionalExponents
+  PrimeForestLocalCofactor
+  PrimeForestBinaryEscape
+  PrimeForestDeskDebits
+  PrimeForestDeskCofactorReuse
+
+Exact theorem axiom reports
+  PrimeForestSite.desk_reuse  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_least_reuse  [propext, Classical.choice, Quot.sound]
+  PrimeForestExternalBounds.reuse_dichotomy  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.desk_exceptional_exponents  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.desk_exponent_lcm  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.desk_exponent_factors  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.exceptional_le_roots  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.double_exponent_dvd_supplier_lcm  [propext,
+ Classical.choice,
+ Quot.sound]
+  PrimeForestExponentSuppliers.odd_divisor_length_le  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.successor_support_bound  [propext, Classical.choice, Quot.sound]
+  PrimeForestExponentSuppliers.odd_prime_power_supplier  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.arbitrary_one_terminal  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.Path.parent_data  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.Path.shared_odd_prime  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.Path.cofactor  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.Path.source_valuation  [propext, Classical.choice, Quot.sound]
+  PrimeForestLocalReuse.source_facts  [propext, Classical.choice, Quot.sound]
+  PrimeForestBinaryContribution.binary_primary_bound  [propext, Classical.choice, Quot.sound]
+  PrimeForestBinaryContribution.bounded_primary_product  [propext, Classical.choice, Quot.sound]
+  PrimeForestBinaryContribution.large_binary_prime  [propext, Classical.choice, Quot.sound]
+  PrimeForestBinaryContribution.exponent_bound_of_complement  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_exact_charge_partition  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_forced_binary_debit  [propext, Classical.choice, Quot.sound]
+  PrimeForestValuationDebits.path_reuse_exact  [propext, Classical.choice, Quot.sound]
+  PrimeForestValuationDebits.successor_lifting  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_second_cofactor  [propext, Classical.choice, Quot.sound]
+  PrimeForestSite.desk_private_cofactors  [propext, Classical.choice, Quot.sound]
